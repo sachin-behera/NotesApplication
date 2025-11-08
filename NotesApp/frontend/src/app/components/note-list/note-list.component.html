@@ -1,0 +1,15 @@
+<div class="container py-4">
+  <h3>Notes</h3>
+
+  <div class="mb-3">
+    <app-note-form (saved)="onSaved()"></app-note-form>
+  </div>
+
+  <div *ngIf="loading">Loading notes...</div>
+
+  <div *ngIf="!loading && notes.length === 0" class="text-muted">No notes yet — create one above.</div>
+
+  <div *ngFor="let n of notes">
+    <app-note-item [note]="n" (refresh)="load()"></app-note-item>
+  </div>
+</div>

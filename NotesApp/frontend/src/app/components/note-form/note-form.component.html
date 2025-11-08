@@ -1,0 +1,17 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="note-form">
+  <div class="mb-2">
+    <input class="form-control" placeholder="Title" formControlName="title" />
+  </div>
+
+  <div class="mb-2">
+    <textarea class="form-control" placeholder="Write your note..." rows="4" formControlName="content"></textarea>
+  </div>
+
+  <div class="mb-2 d-flex align-items-center">
+    <label class="me-2">Priority</label>
+    <select class="form-select w-auto" formControlName="priority">
+      <option *ngFor="let p of priorities" [value]="p">{{p}}</option>
+    </select>
+    <button class="btn btn-primary ms-auto" type="submit">Save</button>
+  </div>
+</form>

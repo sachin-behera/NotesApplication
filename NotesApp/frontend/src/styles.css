@@ -1,0 +1,3 @@
+.priority-high .card-body { border-left: 6px solid #dc3545; }
+.priority-medium .card-body { border-left: 6px solid #ffc107; }
+.priority-low .card-body { border-left: 6px solid #198754; }

@@ -1,0 +1,19 @@
+<div class="card mb-2" [ngClass]="priorityClass()">
+  <div class="card-body">
+    <div *ngIf="!editing">
+      <h5 class="card-title d-flex align-items-center">
+        {{note.title}}
+        <small class="ms-2 text-muted" *ngIf="note.createdAt">• {{note.createdAt | date:'medium'}}</small>
+      </h5>
+      <p class="card-text">{{note.content}}</p>
+      <div class="d-flex">
+        <button class="btn btn-sm btn-outline-secondary me-2" (click)="toggleEdit()">Edit</button>
+        <button class="btn btn-sm btn-outline-danger" (click)="delete()">Delete</button>
+      </div>
+    </div>
+
+    <div *ngIf="editing">
+      <app-note-form [editingNote]="note" (saved)="onSaved()"></app-note-form>
+    </div>
+  </div>
+</div>
